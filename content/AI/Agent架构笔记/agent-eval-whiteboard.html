@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 评测：从答对一次到稳定上线</title>
+  <style>
+    :root {
+      --paper: #fffdfa;
+      --ink: #303840;
+      --heading: #243449;
+      --muted: #68727a;
+      font-family: "Hanzipen SC", "Chalkboard SE", "Kaiti SC", "KaiTi", cursive;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    #frame { margin: auto; position: relative; }
+    #poster {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      transform-origin: top left;
+    }
+    #drawing {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 900px;
+      pointer-events: none;
+    }
+    header {
+      position: absolute;
+      inset: 30px 56px auto;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      color: var(--heading);
+      font-size: 47px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 21px;
+      line-height: 1.5;
+    }
+    .cards {
+      position: absolute;
+      top: 168px;
+      left: 56px;
+      display: grid;
+      grid-template-columns: repeat(4, 354px);
+      gap: 24px;
+    }
+    article {
+      position: relative;
+      height: 579px;
+    }
+    article:nth-child(1) { --accent: #426b46; }
+    article:nth-child(2) { --accent: #3e6c93; }
+    article:nth-child(3) { --accent: #775c94; }
+    article:nth-child(4) { --accent: #946331; }
+    .tag {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      width: 294px;
+      margin: 0;
+      color: var(--accent);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 35px;
+      text-align: center;
+    }
+    h2 {
+      position: absolute;
+      top: 271px;
+      left: 30px;
+      width: 294px;
+      margin: 0;
+      color: var(--heading);
+      font-size: 31px;
+      line-height: 1.3;
+      text-align: center;
+    }
+    ul {
+      position: absolute;
+      top: 333px;
+      left: 32px;
+      width: 292px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 22px;
+      line-height: 43px;
+    }
+    li {
+      position: relative;
+      padding-left: 20px;
+      white-space: nowrap;
+    }
+    li::before {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: 0;
+      width: 9px;
+      height: 5px;
+      border-top: 2px solid var(--accent);
+      border-radius: 50%;
+      transform: rotate(-9deg);
+    }
+    code {
+      color: inherit;
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+      font-size: 0.92em;
+      font-weight: 700;
+    }
+    .use-case {
+      position: absolute;
+      top: 487px;
+      left: 30px;
+      width: 294px;
+      text-align: center;
+    }
+    .use-case small {
+      display: block;
+      color: var(--accent);
+      font-size: 17px;
+      line-height: 24px;
+    }
+    .use-case p {
+      margin: 1px 0 0;
+      font-size: 20px;
+      line-height: 29px;
+      white-space: nowrap;
+    }
+    footer {
+      position: absolute;
+      top: 814px;
+      left: 138px;
+      width: 1404px;
+      color: var(--heading);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 38px;
+      text-align: center;
+    }
+    .highlight {
+      position: relative;
+      white-space: nowrap;
+    }
+    .highlight::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      bottom: -7px;
+      left: -3px;
+      height: 5px;
+      background: #ddb65b;
+      border-radius: 55% 35% 45% 40%;
+      transform: rotate(-0.7deg);
+    }
+    noscript { display: block; padding: 16px; }
+    @media print {
+      @page { size: 1600px 900px; margin: 0; }
+      #frame { width: 1600px !important; height: 900px !important; }
+      #poster { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <main id="poster" aria-labelledby="title">
+      <canvas id="drawing" width="3200" height="1800" aria-hidden="true"></canvas>
+
+      <header>
+        <h1 id="title">Agent 评测：从「答对一次」到「稳定上线」</h1>
+        <p class="subtitle">评整个系统，不只看最终答案；用分层证据、稳定性指标和回归闭环做上线决策。</p>
+      </header>
+
+      <section class="cards" aria-label="Agent 评测的四个核心模块">
+        <article>
+          <p class="tag">01 · 评什么</p>
+          <h2>系统行为</h2>
+          <ul>
+            <li>模型、工具与 Harness</li>
+            <li>Outcome 判断成败</li>
+            <li>Trajectory 定位首错</li>
+          </ul>
+          <div class="use-case">
+            <small>补充视角</small>
+            <p>Turn / Step 看成本与风险</p>
+          </div>
+        </article>
+
+        <article>
+          <p class="tag">02 · 怎么量</p>
+          <h2>核心指标</h2>
+          <ul>
+            <li>成功率衡量有效性</li>
+            <li><code>pass@k</code> 看能力上限</li>
+            <li><code>pass^k</code> 看重复稳定</li>
+          </ul>
+          <div class="use-case">
+            <small>别漏掉</small>
+            <p>cost / success · p95 · 安全</p>
+          </div>
+        </article>
+
+        <article>
+          <p class="tag">03 · 怎么判</p>
+          <h2>分层评分</h2>
+          <ul>
+            <li>先验收最终状态与测试</li>
+            <li>再查 Policy 与 Schema</li>
+            <li>开放质量交给 Judge</li>
+          </ul>
+          <div class="use-case">
+            <small>人工兜底</small>
+            <p>高风险 · 分歧 · 低置信</p>
+          </div>
+        </article>
+
+        <article>
+          <p class="tag">04 · 怎么闭环</p>
+          <h2>回归上线</h2>
+          <ul>
+            <li>典型、边界、历史失败</li>
+            <li>固定环境做配对 A/B</li>
+            <li>Bad Case 回流 CI</li>
+          </ul>
+          <div class="use-case">
+            <small>完整证据</small>
+            <p>Dataset · Rubric · Trace</p>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        上线门槛：<span class="highlight">核心桶零回归、veto = 0</span>；质量、成本、延迟一起过线。
+      </footer>
+    </main>
+  </div>
+  <noscript>请启用 JavaScript 显示手绘插图，或查看同目录的 agent-eval-whiteboard.png。</noscript>
+
+  <script>
+    const canvas = document.querySelector("#drawing");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("浏览器不支持 Canvas 2D，无法绘制海报。");
+
+    ctx.scale(2, 2);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    const ink = "#303840";
+    const paper = "#fffdfa";
+    const palette = [
+      ["#f0f7ec", "#ddebcf", "#426b46"],
+      ["#eff6fc", "#dcecf9", "#3e6c93"],
+      ["#f6f1fa", "#e9dff3", "#775c94"],
+      ["#fff5e9", "#f8e2c6", "#946331"]
+    ];
+    let seed = 37;
+
+    function jitter(amount = 3) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return (seed / 4294967296 - 0.5) * amount;
+    }
+
+    function box(x, y, w, h, fill, stroke = ink, radius = 18, width = 2) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.quadraticCurveTo(x + w / 2, y + jitter(), x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.quadraticCurveTo(x + w + jitter(), y + h / 2, x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.quadraticCurveTo(x + w / 2, y + h + jitter(), x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.quadraticCurveTo(x + jitter(), y + h / 2, x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+
+    function path(d, fill = null, stroke = ink, width = 2.8) {
+      const shape = new Path2D(d);
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill(shape);
+      }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke(shape);
+    }
+
+    function ellipse(x, y, rx, ry, fill = paper, stroke = ink, width = 2.8) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, rx, ry, jitter(0.08), 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+
+    function dot(x, y, radius, fill) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    ctx.fillStyle = paper;
+    ctx.fillRect(0, 0, 1600, 900);
+
+    palette.forEach(([base, tint, accent], i) => {
+      const x = 56 + i * 378;
+      box(x, 168, 354, 579, base);
+      box(x + 30, 193, 294, 46, tint, accent, 14);
+      box(x + 30, 653, 294, 69, tint, tint, 14);
+    });
+
+    // 01: Agent 系统与三种评测视角
+    ctx.save();
+    ctx.translate(140, 271);
+    ellipse(93, 78, 45, 42, paper);
+    ellipse(93, 74, 21, 18, "#ddebcf", ink, 2.4);
+    path("M78,74 Q93,63 108,74 M81,84 Q93,92 105,84");
+    path("M93,53 L93,42 M58,75 L45,75 M128,75 L141,75", null, "#426b46", 2.3);
+    const nodes = [
+      [18, 26, "M31,36 Q52,51 67,58"],
+      [166, 25, "M157,36 Q137,51 119,58"],
+      [18, 129, "M31,118 Q52,102 67,93"],
+      [166, 130, "M157,118 Q137,102 119,93"]
+    ];
+    nodes.forEach(([x, y, connector], index) => {
+      box(x, y, 26, 25, index % 2 ? "#dcecf9" : "#ddebcf", ink, 7, 2.2);
+      path(connector, null, ink, 2.1);
+    });
+    path("M80,31 Q93,23 106,31", null, "#426b46", 2.2);
+    path("M67,124 Q93,133 119,124", null, "#426b46", 2.2);
+    ctx.restore();
+
+    // 02: pass@k 与 pass^k 的对比图
+    ctx.save();
+    ctx.translate(523, 269);
+    box(10, 9, 178, 133, paper, ink, 15, 2.6);
+    path("M35,117 L35,35 M35,117 L164,117", null, ink, 2.4);
+    path("M43,101 Q73,61 102,43 Q128,28 158,24", null, "#3e6c93", 3.3);
+    path("M43,42 Q74,55 102,73 Q130,92 158,108", null, "#775c94", 3.3);
+    path("M151,19 L160,24 L153,31", "#dcecf9", "#3e6c93", 2);
+    path("M151,102 L160,108 L151,113", "#e9dff3", "#775c94", 2);
+    dot(52, 91, 4, "#3e6c93");
+    dot(52, 47, 4, "#775c94");
+    path("M194,52 Q204,45 211,52 M194,89 Q204,96 211,89", null, "#3e6c93", 2);
+    ctx.restore();
+
+    // 03: 确定性验证优先的评分阶梯
+    ctx.save();
+    ctx.translate(886, 269);
+    box(10, 99, 198, 42, "#e9dff3", ink, 9, 2.2);
+    box(25, 65, 168, 36, "#eee6f6", ink, 9, 2.2);
+    box(42, 34, 134, 33, "#f3edf8", ink, 9, 2.2);
+    box(62, 7, 94, 29, paper, ink, 9, 2.2);
+    [119, 82, 50, 21].forEach((y, index) => {
+      const x = [35, 49, 66, 82][index];
+      path(`M${x},${y} l6,6 l12,-13`, null, "#775c94", 2.7);
+    });
+    path("M218,17 Q231,31 218,46 Q206,58 192,46 Q181,33 192,18 Q205,6 218,17 Z", "#fff6da", "#946331", 2.2);
+    path("M204,18 L204,37 M204,44 L204,45", null, "#946331", 2.8);
+    ctx.restore();
+
+    // 04: Dataset → Experiment → CI → Production 回流
+    ctx.save();
+    ctx.translate(1256, 269);
+    box(20, 18, 71, 40, paper, ink, 10, 2.2);
+    box(137, 18, 71, 40, paper, ink, 10, 2.2);
+    box(137, 102, 71, 40, paper, ink, 10, 2.2);
+    box(20, 102, 71, 40, paper, ink, 10, 2.2);
+    path("M92,38 Q113,26 136,38 M128,31 L137,38 L127,45", null, "#946331", 2.6);
+    path("M172,59 Q187,79 172,101 M166,91 L172,102 L180,92", null, "#946331", 2.6);
+    path("M136,122 Q113,136 92,122 M101,115 L91,122 L102,129", null, "#946331", 2.6);
+    path("M56,101 Q41,81 56,59 M48,69 L56,58 L64,69", null, "#946331", 2.6);
+    path("M39,38 Q55,29 72,38 M42,46 Q56,54 71,46", null, "#3e6c93", 2);
+    path("M153,31 L192,31 M153,44 L184,44", null, "#775c94", 2);
+    path("M151,116 L160,125 L179,108 M184,122 L194,111", null, "#426b46", 2.4);
+    path("M36,116 Q56,107 75,116 M36,128 Q56,137 75,128", null, "#946331", 2);
+    ctx.restore();
+
+    // 底部结论卡与灯泡
+    box(56, 795, 1488, 70, "#fff6da", "#ddb65b", 22, 2.2);
+    ctx.save();
+    ctx.translate(86, 808);
+    path("M13,25 Q1,12 11,5 Q23,-2 33,8 Q40,17 29,27 Q28,31 28,34 Q21,37 15,34 Q15,29 13,25 Z", "#f8e2c6", "#946331", 2.2);
+    path("M16,40 Q22,42 28,40 M22,0 Q22,-3 22,-5 M1,9 Q-3,7 -7,7 M41,9 Q45,6 48,5", null, "#946331", 2);
+    ctx.restore();
+
+    function fit() {
+      const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+      const poster = document.querySelector("#poster");
+      const frame = document.querySelector("#frame");
+      poster.style.transform = `scale(${scale})`;
+      frame.style.width = `${1600 * scale}px`;
+      frame.style.height = `${900 * scale}px`;
+    }
+
+    fit();
+    window.addEventListener("resize", fit);
+    window.__ready = false;
+    document.fonts.ready.then(() => {
+      window.__ready = true;
+    });
+  </script>
+</body>
+</html>

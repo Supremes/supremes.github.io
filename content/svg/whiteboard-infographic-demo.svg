@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="'Chalkboard SE','Comic Sans MS','Hanzipen SC','Segoe Print',cursive" role="img" aria-labelledby="poster-title poster-subtitle">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="31" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="19" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="aInk" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+      <path d="M1,1 L8,5 L1,9" fill="none" stroke="#33302B" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+    <marker id="aBlu" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+      <path d="M1,1 L8,5 L1,9" fill="none" stroke="#3C6E9E" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <style>
+    .ink { fill: #33302B; }
+    .red { fill: #C2453C; }
+    .grn { fill: #4E7C5B; }
+    .blu { fill: #3C6E9E; }
+    .amb { fill: #A8730F; }
+    .gry { fill: #8C867D; }
+    .sRed { stroke: #C2453C; fill: none; }
+    .sGrn { stroke: #4E7C5B; fill: none; }
+    .sBlu { stroke: #3C6E9E; fill: none; }
+    .sGry { stroke: #B5AEA3; fill: none; }
+    .sAmb { stroke: #D9A441; fill: none; }
+    .code { font-family: Menlo,Monaco,monospace; font-size: 12px; }
+    .codeb { font-family: Menlo,Monaco,monospace; font-size: 12px; font-weight: bold; }
+    .xs { font-size: 11.5px; }
+    .sm { font-size: 13px; }
+    .t { font-size: 14.5px; }
+    .tb { font-size: 14.5px; font-weight: bold; }
+    .big { font-size: 17px; font-weight: bold; }
+    .h { font-size: 20px; font-weight: bold; }
+    .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <rect width="1280" height="720" fill="#FDFAF4"/>
+
+  <text id="poster-title" x="640" y="53" text-anchor="middle" class="ink" font-size="26" font-weight="bold">把复杂知识，讲得一眼就懂</text>
+  <text id="poster-subtitle" x="640" y="82" text-anchor="middle" class="gry" font-size="13.5">先找准问题，再讲清原理；对齐比较维度，最后落到行动。</text>
+  <path d="M350,103 Q640,96 930,103" class="sGry line" stroke-width="2" filter="url(#rough)"/>
+
+  <g filter="url(#rough)">
+    <rect id="card-1" x="40" y="128" width="282" height="480" rx="12" fill="#F2F8F4" stroke="#4E7C5B" stroke-width="2"/>
+    <rect id="card-2" x="346" y="128" width="282" height="480" rx="12" fill="#F1F6FB" stroke="#3C6E9E" stroke-width="2"/>
+    <rect id="card-3" x="652" y="128" width="282" height="480" rx="12" fill="#FBF6EC" stroke="#B5AEA3" stroke-width="2"/>
+    <rect id="card-4" x="958" y="128" width="282" height="480" rx="12" fill="#FDF6E8" stroke="#D9A441" stroke-width="2"/>
+  </g>
+
+  <g filter="url(#soft)">
+    <rect x="62" y="150" width="238" height="36" rx="10" fill="#DFEDE4" stroke="#4E7C5B" stroke-width="1.8"/>
+    <rect x="368" y="150" width="238" height="36" rx="10" fill="#E3EFF9" stroke="#3C6E9E" stroke-width="1.8"/>
+    <rect x="674" y="150" width="238" height="36" rx="10" fill="#EFEAE0" stroke="#B5AEA3" stroke-width="1.8"/>
+    <rect x="980" y="150" width="238" height="36" rx="10" fill="#F8E9CE" stroke="#D9A441" stroke-width="1.8"/>
+  </g>
+  <text x="181" y="174" text-anchor="middle" class="tb grn">① 先找准问题</text>
+  <text x="487" y="174" text-anchor="middle" class="tb blu">② 再看清机制</text>
+  <text x="793" y="174" text-anchor="middle" class="tb ink">③ 把差异摆出来</text>
+  <text x="1099" y="174" text-anchor="middle" class="tb amb">④ 最后落到行动</text>
+
+  <g filter="url(#soft)" stroke="#33302B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="170" cy="267" rx="48" ry="46" fill="#DFEDE4"/>
+    <ellipse cx="170" cy="267" rx="31" ry="30" fill="#F2F8F4"/>
+    <ellipse cx="170" cy="267" rx="13" ry="13" fill="#DFEDE4"/>
+    <path d="M239,215 Q210,239 174,264" fill="none" marker-end="url(#aInk)"/>
+    <path d="M226,219 Q226,213 228,210 M239,230 Q245,228 248,228" fill="none"/>
+    <path d="M139,315 Q170,321 204,316" fill="none" stroke="#4E7C5B"/>
+  </g>
+
+  <g filter="url(#soft)" stroke="#33302B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="431" y="217" width="120" height="86" rx="10" fill="#E3EFF9"/>
+    <rect x="421" y="230" width="120" height="86" rx="10" fill="#FFFFFF"/>
+    <path d="M423,252 Q480,250 539,252" fill="none"/>
+    <circle cx="435" cy="241" r="2" fill="#33302B" stroke="none"/>
+    <circle cx="443" cy="241" r="2" fill="#33302B" stroke="none"/>
+    <circle cx="451" cy="241" r="2" fill="#33302B" stroke="none"/>
+    <rect x="435" y="269" width="27" height="28" rx="8" fill="#E3EFF9"/>
+    <rect x="497" y="269" width="27" height="28" rx="8" fill="#E3EFF9"/>
+    <path d="M465,283 Q480,278 493,283" fill="none" stroke="#3C6E9E" marker-end="url(#aBlu)"/>
+    <path d="M445,279 Q449,278 453,279 M507,287 Q511,288 515,287" fill="none" stroke="#3C6E9E"/>
+  </g>
+
+  <g filter="url(#soft)" stroke="#33302B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M793,231 Q790,272 793,310 M773,315 Q793,309 814,315" fill="none"/>
+    <path d="M729,245 Q793,231 857,245" fill="none"/>
+    <circle cx="793" cy="237" r="6" fill="#EFEAE0"/>
+    <path d="M737,246 Q730,267 718,284 M737,246 Q744,266 756,284" fill="none"/>
+    <path d="M849,246 Q840,266 829,284 M849,246 Q857,266 868,284" fill="none"/>
+    <path d="M716,284 Q737,319 758,284 Q737,280 716,284 Z" fill="#EFEAE0"/>
+    <path d="M827,284 Q848,319 870,284 Q848,280 827,284 Z" fill="#EFEAE0"/>
+    <path d="M769,322 Q793,326 818,322" fill="none" stroke="#B5AEA3"/>
+  </g>
+
+  <g filter="url(#soft)" stroke="#33302B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1052" y="223" width="88" height="96" rx="10" fill="#FFFFFF"/>
+    <rect x="1074" y="216" width="43" height="16" rx="8" fill="#F8E9CE"/>
+    <rect x="1066" y="246" width="13" height="13" rx="4" fill="#F8E9CE"/>
+    <rect x="1066" y="269" width="13" height="13" rx="4" fill="#F8E9CE"/>
+    <rect x="1066" y="292" width="13" height="13" rx="4" fill="#F8E9CE"/>
+    <path d="M1069,251 Q1071,253 1072,255 Q1077,247 1081,245" fill="none" stroke="#4E7C5B"/>
+    <path d="M1069,274 Q1071,276 1072,278 Q1077,270 1081,268" fill="none" stroke="#4E7C5B"/>
+    <path d="M1088,252 Q1106,250 1125,252 M1088,275 Q1104,273 1125,275 M1088,298 Q1100,296 1114,298" fill="none"/>
+    <path d="M1143,298 Q1150,279 1160,256 Q1165,251 1169,258 Q1159,282 1151,302 Q1146,306 1141,309 Q1141,303 1143,298 Z" fill="#F8E9CE"/>
+    <path d="M1144,298 Q1148,298 1151,302" fill="none"/>
+  </g>
+
+  <text x="181" y="365" text-anchor="middle" class="h ink">定义问题</text>
+  <text x="487" y="365" text-anchor="middle" class="h ink">拆解原理</text>
+  <text x="793" y="365" text-anchor="middle" class="h ink">对比方案</text>
+  <text x="1099" y="365" text-anchor="middle" class="h ink">给出结论</text>
+
+  <g fill="none" stroke="#4E7C5B" stroke-width="2" stroke-linecap="round">
+    <path d="M67,397 Q71,394 75,397 M67,425 Q71,422 75,425 M67,453 Q71,450 75,453"/>
+  </g>
+  <g fill="none" stroke="#3C6E9E" stroke-width="2" stroke-linecap="round">
+    <path d="M373,397 Q377,394 381,397 M373,425 Q377,422 381,425 M373,453 Q377,450 381,453"/>
+  </g>
+  <g fill="none" stroke="#8C867D" stroke-width="2" stroke-linecap="round">
+    <path d="M679,397 Q683,394 687,397 M679,425 Q683,422 687,425 M679,453 Q683,450 687,453"/>
+  </g>
+  <g fill="none" stroke="#A8730F" stroke-width="2" stroke-linecap="round">
+    <path d="M985,397 Q989,394 993,397 M985,425 Q989,422 993,425 M985,453 Q989,450 993,453"/>
+  </g>
+
+  <text x="84" y="402" class="t ink">找到具体读者</text>
+  <text x="84" y="430" class="t ink">只回答一个核心疑问</text>
+  <text x="84" y="458" class="t ink">写清希望达成的结果</text>
+  <text x="390" y="402" class="t ink">保留关键组成部分</text>
+  <text x="390" y="430" class="t ink">标明输入与输出</text>
+  <text x="390" y="458" class="t ink">用短句解释相互关系</text>
+  <text x="696" y="402" class="t ink">围绕同一个维度</text>
+  <text x="696" y="430" class="t ink">同时写出收益与代价</text>
+  <text x="696" y="458" class="t ink">不把偏好当作结论</text>
+  <text x="1002" y="402" class="t ink">提炼一句话判断</text>
+  <text x="1002" y="430" class="t ink">说明适用条件与边界</text>
+  <text x="1002" y="458" class="t ink">给出具体的下一步</text>
+
+  <text x="181" y="498" text-anchor="middle" class="big grn">问题先于答案</text>
+  <text x="487" y="498" text-anchor="middle" class="big blu">少讲名词，多讲关系</text>
+  <text x="793" y="498" text-anchor="middle" class="big ink">不只讲好，更讲适合</text>
+  <text x="1099" y="498" text-anchor="middle" class="big amb">看懂之后，知道怎么做</text>
+
+  <g filter="url(#soft)">
+    <rect x="62" y="524" width="238" height="60" rx="8" fill="#DFEDE4" stroke="#4E7C5B" stroke-width="1.8"/>
+    <rect x="368" y="524" width="238" height="60" rx="8" fill="#E3EFF9" stroke="#3C6E9E" stroke-width="1.8"/>
+    <rect x="674" y="524" width="238" height="60" rx="8" fill="#EFEAE0" stroke="#B5AEA3" stroke-width="1.8"/>
+    <rect x="980" y="524" width="238" height="60" rx="8" fill="#F8E9CE" stroke="#D9A441" stroke-width="1.8"/>
+  </g>
+  <text x="181" y="546" text-anchor="middle" class="sm grn">适用场景</text>
+  <text x="181" y="570" text-anchor="middle" class="tb ink">开篇导入 · 需求澄清</text>
+  <text x="487" y="546" text-anchor="middle" class="sm blu">适用场景</text>
+  <text x="487" y="570" text-anchor="middle" class="tb ink">技术科普 · 原理讲解</text>
+  <text x="793" y="546" text-anchor="middle" class="sm gry">适用场景</text>
+  <text x="793" y="570" text-anchor="middle" class="tb ink">方案选型 · 取舍讨论</text>
+  <text x="1099" y="546" text-anchor="middle" class="sm amb">适用场景</text>
+  <text x="1099" y="570" text-anchor="middle" class="tb ink">复盘分享 · 团队共识</text>
+
+  <g filter="url(#rough)">
+    <rect x="40" y="636" width="1200" height="52" rx="26" fill="#FDF3E2" stroke="#D9A441" stroke-width="2.4"/>
+  </g>
+  <g filter="url(#soft)" stroke="#A8730F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M307,662 Q298,653 306,647 Q314,641 321,648 Q326,654 319,662 Q318,665 318,667 Q312,669 308,667 Q308,664 307,662 Z" fill="#F8E9CE"/>
+    <path d="M308,672 Q313,674 318,672 M313,640 Q313,637 313,635 M297,649 Q294,648 291,647 M330,649 Q333,648 335,646" fill="none"/>
+  </g>
+  <path d="M492,677 Q557,673 628,677" class="sAmb line" stroke-width="3.5" filter="url(#rough)"/>
+  <text x="354" y="668" class="big ink">讲清楚的关键：少堆信息，多给结构；看懂之后，知道怎么做。</text>
+</svg>
